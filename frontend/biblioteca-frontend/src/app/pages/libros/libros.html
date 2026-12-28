@@ -1,0 +1,312 @@
+<div class="usuarios-container">
+
+  <header class="encabezado">
+    <h1>Gestión de Libros</h1>
+    <p>Administración del catálogo de AZ Biblioteca</p>
+  </header>
+
+  <section class="tabla-contenedor">
+
+    <!-- Solicitudes de clientes -->
+    <div class="titulo-tabla">
+      <div>
+        <h2>Solicitudes de libros</h2>
+        <p>Revisa las solicitudes enviadas por los clientes.</p>
+      </div>
+    </div>
+
+    @if (mensajeExitoSolicitud) {
+      <div class="mensaje-exito">
+        {{ mensajeExitoSolicitud }}
+      </div>
+    }
+
+    @if (mensajeErrorSolicitud) {
+      <div class="mensaje-error">
+        {{ mensajeErrorSolicitud }}
+      </div>
+    }
+
+    @if (cargandoSolicitudes) {
+      <p>Cargando solicitudes...</p>
+    } @else {
+      <div class="tabla-responsive">
+        <table class="tabla-solicitudes">
+          <thead>
+            <tr>
+              <th>N.º solicitud</th>
+              <th>Libro</th>
+              <th>Solicitante</th>
+              <th>Fecha prevista de devolución</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (
+              solicitud of solicitudesPendientes;
+              track solicitud.id_prestamo
+            ) {
+              <tr>
+                <td>{{ solicitud.id_prestamo }}</td>
+                <td>{{ tituloLibroSolicitud(solicitud) }}</td>
+                <td>{{ nombreSolicitante(solicitud) }}</td>
+                <td>
+                  {{ solicitud.fecha_devolucion_prevista || 'No indicada' }}
+                </td>
+                <td>
+                  <span class="estado prestado">Pendiente</span>
+                </td>
+                <td class="acciones-tabla">
+                  <button
+                    type="button"
+                    class="btn-editar"
+                    [disabled]="procesandoSolicitudId === solicitud.id_prestamo"
+                    (click)="resolverSolicitud(solicitud, 'aprobar')">
+                    {{ procesandoSolicitudId === solicitud.id_prestamo
+                      ? 'Procesando...'
+                      : 'Aceptar' }}
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-estado btn-desactivar"
+                    [disabled]="procesandoSolicitudId === solicitud.id_prestamo"
+                    (click)="resolverSolicitud(solicitud, 'rechazar')">
+                    Rechazar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6">No hay solicitudes pendientes.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <hr>
+
+    <!-- Catálogo de libros -->
+    <div class="titulo-tabla">
+      <div>
+        <h2>Libros registrados</h2>
+        <p>Registra y administra la disponibilidad de los libros.</p>
+      </div>
+
+      <button
+        class="btn-agregar"
+        type="button"
+        (click)="abrirFormulario()"
+        [disabled]="mostrarFormulario">
+        + Agregar libro
+      </button>
+    </div>
+
+    @if (mensajeExito) {
+      <div class="mensaje-exito">
+        {{ mensajeExito }}
+      </div>
+    }
+
+    @if (mensajeError) {
+      <div class="mensaje-error">
+        {{ mensajeError }}
+      </div>
+    }
+
+    @if (mostrarFormulario) {
+      <div class="formulario-nuevo">
+
+        <h3>Registrar nuevo libro</h3>
+
+        <form (ngSubmit)="guardarLibro()">
+          <div class="form-grid">
+
+            <div class="campo">
+              <label>Título *</label>
+              <input
+                type="text"
+                name="titulo"
+                [(ngModel)]="nuevoLibro.titulo"
+                placeholder="Ingrese el título"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Autor *</label>
+              <input
+                type="text"
+                name="autor"
+                [(ngModel)]="nuevoLibro.autor"
+                placeholder="Ingrese el autor"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Editorial</label>
+              <input
+                type="text"
+                name="editorial"
+                [(ngModel)]="nuevoLibro.editorial"
+                placeholder="Ingrese la editorial">
+            </div>
+
+            <div class="campo">
+              <label>Año de publicación</label>
+              <input
+                type="number"
+                name="anio_publicacion"
+                [(ngModel)]="nuevoLibro.anio_publicacion"
+                placeholder="Ej. 2020">
+            </div>
+
+            <div class="campo">
+              <label>ISBN</label>
+              <input
+                type="text"
+                name="isbn"
+                [(ngModel)]="nuevoLibro.isbn"
+                placeholder="Ingrese el ISBN">
+            </div>
+
+            <div class="campo">
+              <label>Categoría</label>
+              <input
+                type="text"
+                name="categoria"
+                [(ngModel)]="nuevoLibro.categoria"
+                placeholder="Ej. Novela, Ciencia, Historia">
+            </div>
+
+            <div class="campo">
+              <label>Cantidad total *</label>
+              <input
+                type="number"
+                name="cantidad_total"
+                [(ngModel)]="nuevoLibro.cantidad_total"
+                min="1"
+                required>
+            </div>
+
+            <div class="campo campo-descripcion">
+              <label>Descripción</label>
+              <textarea
+                name="descripcion"
+                [(ngModel)]="nuevoLibro.descripcion"
+                placeholder="Descripción del libro"
+                rows="3">
+              </textarea>
+            </div>
+
+          </div>
+
+          <div class="acciones-formulario">
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando">
+              {{ guardando ? 'Guardando...' : 'Guardar libro' }}
+            </button>
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cancelarFormulario()"
+              [disabled]="guardando">
+              Cancelar
+            </button>
+          </div>
+        </form>
+
+      </div>
+    }
+
+    @if (cargando) {
+      <p class="mensaje-carga">Cargando libros...</p>
+    } @else {
+      <div class="libros-admin-grid">
+
+        @for (libro of libros; track libro.id_libro) {
+          <article
+            class="libro-admin-card"
+            [class.libro-admin-desactivado]="!libro.estado">
+
+            <div class="libro-admin-lomo"></div>
+
+            <div class="libro-admin-contenido">
+
+              <div class="libro-admin-cabecera">
+                <span class="libro-admin-icono">📘</span>
+
+                @if (libro.estado) {
+                  @if (libro.cantidad_disponible > 0) {
+                    <span class="estado activo">Disponible</span>
+                  } @else {
+                    <span class="estado prestado">Sin ejemplares</span>
+                  }
+                } @else {
+                  <span class="estado desactivado">Desactivado</span>
+                }
+              </div>
+
+              <span class="libro-admin-categoria">
+                {{ libro.categoria || 'Sin categoría' }}
+              </span>
+
+              <h3>{{ libro.titulo }}</h3>
+              <p class="libro-admin-autor">Por {{ libro.autor }}</p>
+
+              <div class="libro-admin-datos">
+                <div>
+                  <span>Editorial</span>
+                  <strong>{{ libro.editorial || 'No registrada' }}</strong>
+                </div>
+
+                <div>
+                  <span>Disponibilidad</span>
+                  <strong>
+                    {{ libro.cantidad_disponible }} de
+                    {{ libro.cantidad_total }}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>ISBN</span>
+                  <strong>{{ libro.isbn || 'No registrado' }}</strong>
+                </div>
+              </div>
+
+              <div class="libro-admin-acciones">
+                @if (libro.estado) {
+                  <button
+                    type="button"
+                    class="btn-desactivar"
+                    (click)="desactivarLibro(libro)">
+                    Desactivar
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn-habilitar"
+                    (click)="activarLibro(libro)">
+                    Habilitar
+                  </button>
+                }
+              </div>
+
+            </div>
+          </article>
+        } @empty {
+          <p class="sin-libros">No hay libros registrados.</p>
+        }
+
+      </div>
+    }
+
+  </section>
+
+</div>

@@ -1,0 +1,538 @@
+* {
+  box-sizing: border-box;
+}
+
+.cliente-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f8f7;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 255px;
+  height: 100vh;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  background: #14532d;
+  color: white;
+}
+
+.logo {
+  padding-bottom: 30px;
+  border-bottom: 1px solid #34734b;
+  text-align: center;
+}
+
+.logo span {
+  font-size: 42px;
+}
+
+.logo h2 {
+  margin: 10px 0 5px;
+}
+
+.logo small {
+  color: #bbf7d0;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.menu a {
+  padding: 14px;
+  border-radius: 8px;
+  color: #dcfce7;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+  background: #16a34a;
+  color: white;
+}
+
+.cerrar-sesion {
+  margin-top: auto;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: white;
+  cursor: pointer;
+}
+
+.cerrar-sesion:hover {
+  background: #b91c1c;
+}
+
+.contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 90px;
+  padding: 22px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.encabezado h2 {
+  margin: 0;
+  color: #14532d;
+}
+
+.encabezado p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+.usuario {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.usuario summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.usuario summary::-webkit-details-marker {
+  display: none;
+}
+
+.usuario summary > span {
+  font-size: 25px;
+}
+
+.usuario-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.usuario-info strong,
+.usuario-info small {
+  display: block;
+}
+
+.usuario-info small {
+  margin-top: 4px;
+  color: #16a34a;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  width: 210px;
+  padding: 8px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu a,
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: #333;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background: #f1f1f1;
+}
+
+.pagina {
+  padding: 30px;
+}
+
+/* Encabezados de Lectores y Catálogo */
+
+.lectores-container {
+  width: 100%;
+}
+
+.lectores-encabezado {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 30px 34px;
+  border: 1px solid #bbf7d0;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #dcfce7 0%, #f0fdf4 55%, #ffffff 100%);
+  box-shadow: 0 8px 22px rgba(20, 83, 45, 0.08);
+}
+
+.lectores-encabezado::after {
+  position: absolute;
+  top: -48px;
+  right: -28px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  content: '';
+}
+
+.lectores-encabezado h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  color: #14532d;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+.lectores-encabezado p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.lectores-encabezado p + p {
+  margin-top: 5px;
+  color: #237a57;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Tabla de lectores */
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.tabla-contenedor table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.tabla-contenedor th {
+  padding: 16px;
+  background: #14532d;
+  color: white;
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabla-contenedor td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.tabla-contenedor tbody tr:hover {
+  background: #f0fdf4;
+}
+
+.tabla-contenedor tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Tarjetas de libros en verde suave */
+
+.libros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  padding: 4px 0;
+}
+
+.libro-card {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid #bbf7d0;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #f0fdf4, #ffffff 75%);
+  box-shadow: 0 8px 22px rgba(20, 83, 45, 0.09);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.libro-card:hover {
+  transform: translateY(-5px);
+  border-color: #86efac;
+  box-shadow: 0 14px 28px rgba(20, 83, 45, 0.15);
+}
+
+.libro-lomo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  background: linear-gradient(#86efac, #22c55e);
+}
+
+.libro-portada {
+  height: 100%;
+  padding: 24px 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.libro-icono {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: #dcfce7;
+  font-size: 30px;
+}
+
+.libro-categoria {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.libro-portada h2 {
+  margin: 14px 0 6px;
+  color: #14532d;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.libro-autor {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.libro-editorial {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.libro-disponibilidad {
+  margin-top: 18px;
+}
+
+.disponible {
+  color: #237a57;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.agotado {
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.libro-accion {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.btn-libro {
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #238b57;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-libro:hover:not(:disabled) {
+  background: #166534;
+}
+
+.btn-libro:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.estado-solicitud {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.estado-solicitud.pendiente {
+  color: #a16207;
+}
+
+.estado-solicitud.rechazado {
+  color: #c0392b;
+}
+
+.estado-solicitud.aprobado {
+  color: #237a57;
+}
+
+.sin-libros {
+  grid-column: 1 / -1;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Mensajes */
+
+.mensaje-carga {
+  padding: 20px;
+  color: #64748b;
+}
+
+.mensaje-exito,
+.mensaje-error {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border-radius: 9px;
+}
+
+.mensaje-exito {
+  border: 1px solid #b8e5c8;
+  background: #edfff3;
+  color: #176b38;
+}
+
+.mensaje-error {
+  border: 1px solid #f1c3c3;
+  background: #fff1f1;
+  color: #a83232;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 190px;
+    padding: 15px 10px;
+  }
+
+  .encabezado {
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .pagina {
+    padding: 15px;
+  }
+
+  .libros-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .lectores-encabezado {
+    padding: 24px 20px;
+  }
+
+  .lectores-encabezado p,
+  .lectores-encabezado p + p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 150px;
+    padding: 14px 8px;
+  }
+
+  .menu a {
+    padding: 11px 9px;
+    font-size: 13px;
+  }
+
+  .logo h2 {
+    font-size: 16px;
+  }
+
+  .logo small {
+    font-size: 11px;
+  }
+
+  .encabezado {
+    align-items: flex-start;
+  }
+
+  .usuario summary {
+    gap: 6px;
+  }
+
+  .usuario-info strong {
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .libros-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.lectores-encabezado {
+  text-align: center;
+}
+
+.lectores-encabezado p {
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.lectores-encabezado p + p {
+  margin-top: 5px;
+}

@@ -1,0 +1,229 @@
+
+.usuarios-container {
+  padding: 30px;
+}
+
+.encabezado {
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  color: #243b53;
+  font-size: 28px;
+}
+
+.encabezado p {
+  color: #718096;
+}
+
+.tabla-contenedor {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+.tabla-contenedor h2 {
+  color: #243b53;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background: #edf2f7;
+  color: #243b53;
+}
+
+td {
+  color: #4a5568;
+}
+
+tbody tr:hover {
+  background: #f7fafc;
+}
+
+.titulo-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.titulo-tabla p {
+  color: #777;
+  font-size: 14px;
+}
+
+.btn-agregar {
+  background: #234b70;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-agregar:hover {
+  background: #173652;
+}
+
+.btn-agregar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formulario-nuevo {
+  background: #f7f9fc;
+  border: 1px solid #dce4ed;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+.formulario-nuevo h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.campo input {
+  padding: 11px;
+  border: 1px solid #ccd5df;
+  border-radius: 7px;
+  outline: none;
+}
+
+.campo input:focus {
+  border-color: #234b70;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-guardar,
+.btn-cancelar {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-guardar {
+  background: #234b70;
+  color: white;
+}
+
+.btn-cancelar {
+  background: #e2e6eb;
+  color: #333;
+}
+
+.btn-guardar:disabled,
+.btn-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.estado {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado.activo {
+  background: #d9f4e3;
+  color: #16733b;
+}
+
+.estado.desactivado {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+.btn-estado {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-desactivar {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+.btn-activar {
+  background: #d9f4e3;
+  color: #16733b;
+}
+
+.mensaje-exito,
+.mensaje-error {
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+}
+
+.mensaje-exito {
+  background: #d9f4e3;
+  color: #16733b;
+}
+
+.mensaje-error {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-tabla {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,87 @@
+
+.dashboard {
+  padding: 30px;
+}
+
+.bienvenida {
+  margin-bottom: 35px;
+}
+
+.bienvenida h1 {
+  color: #243b53;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.bienvenida p {
+  color: #718096;
+  font-size: 16px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  border-left: 5px solid #3182ce;
+}
+
+.tarjeta.libros {
+  border-color: #38a169;
+}
+
+.tarjeta.prestamos {
+  border-color: #805ad5;
+}
+
+.icono {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+  color: #4a5568;
+  font-size: 16px;
+}
+
+.tarjeta p {
+  font-size: 35px;
+  font-weight: bold;
+  color: #243b53;
+  margin: 15px 0;
+}
+
+.tarjeta a {
+  color: #3182ce;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.informacion {
+  margin-top: 35px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+.informacion h2 {
+  color: #243b53;
+  margin-bottom: 12px;
+}
+
+.informacion p {
+  color: #718096;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .resumen {
+    grid-template-columns: 1fr;
+  }
+}

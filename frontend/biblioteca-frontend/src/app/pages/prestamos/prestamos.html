@@ -1,0 +1,115 @@
+<div class="historial-page">
+
+  <header class="historial-encabezado">
+    <div>
+      <span class="subtitulo">BIBLIOTECA</span>
+      <h1>Historial de préstamos</h1>
+      <p>Seguimiento de los cambios de estado de cada préstamo.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-actualizar"
+      (click)="cargarPrestamos()"
+      [disabled]="cargando">
+      {{ cargando ? 'Actualizando...' : '↻ Actualizar historial' }}
+    </button>
+  </header>
+
+  @if (mensajeError) {
+    <div class="mensaje-error">
+      {{ mensajeError }}
+    </div>
+  }
+
+  @if (cargando) {
+    <div class="estado-carga">
+      Cargando historial de préstamos...
+    </div>
+  } @else if (prestamos.length === 0) {
+    <div class="estado-vacio">
+      Todavía no hay préstamos registrados.
+    </div>
+  } @else {
+
+    <section class="historial-lista">
+
+      @for (prestamo of prestamos; track prestamo.id_prestamo) {
+        <article class="prestamo-card">
+
+          <header class="prestamo-header">
+            <div>
+              <h2>{{ prestamo.titulo_libro || 'Título no disponible' }}</h2>
+              <p>Solicitante: {{ prestamo.nombre_solicitante }}</p>
+            </div>
+
+            <span
+              class="estado-prestamo"
+              [class.estado-pendiente]="prestamo.estado === 'Pendiente'"
+              [class.estado-rechazado]="prestamo.estado === 'Rechazado'"
+              [class.estado-activo]="prestamo.estado === 'En uso'"
+              [class.estado-devuelto]="prestamo.estado === 'Devuelto'">
+              {{ prestamo.estado }}
+            </span>
+          </header>
+
+          <div class="datos-prestamo">
+            <div>
+              <strong>Devolución prevista</strong>
+              <span>
+                {{ prestamo.fecha_devolucion_prevista
+                  ? (prestamo.fecha_devolucion_prevista | date:'dd/MM/yyyy')
+                  : 'No indicada' }}
+              </span>
+            </div>
+
+            @if (prestamo.fecha_devolucion_real) {
+              <div>
+                <strong>Devolución registrada</strong>
+                <span>
+                  {{ prestamo.fecha_devolucion_real | date:'dd/MM/yyyy' }}
+                </span>
+              </div>
+            }
+          </div>
+
+          <h3 class="titulo-seguimiento">Línea de tiempo de estados</h3>
+
+          @if (prestamo.eventos?.length) {
+            <div class="timeline-horizontal">
+
+              @for (
+                evento of prestamo.eventos;
+                track evento.id_historial;
+                let ultimo = $last
+              ) {
+                <div
+                  class="evento-horizontal"
+                  [class.ultimo-evento]="ultimo">
+
+                  <div class="circulo">✓</div>
+
+                  <div class="contenido-evento">
+                    <h4>{{ etiquetaEstado(evento.estado) }}</h4>
+                    <small class="evento-fecha">
+                      🕒 {{ evento.fecha_hora | date:'dd/MM/yyyy HH:mm' }}
+                    </small>
+                  </div>
+
+                </div>
+              }
+
+            </div>
+          } @else {
+            <p class="sin-eventos">
+              Este préstamo todavía no tiene eventos registrados.
+            </p>
+          }
+
+        </article>
+      }
+
+    </section>
+  }
+
+</div>

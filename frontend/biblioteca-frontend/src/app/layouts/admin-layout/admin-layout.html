@@ -1,0 +1,86 @@
+
+<div class="admin-container">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span>📚</span>
+      <h2>AZ Biblioteca</h2>
+      <small>Administración</small>
+    </div>
+
+    <nav class="menu">
+
+      <a routerLink="/admin/dashboard" routerLinkActive="activo">
+        <span>📊</span> Dashboard
+      </a>
+
+      <a routerLink="/admin/usuarios" routerLinkActive="activo">
+        <span>👥</span> Usuarios
+      </a>
+
+      <a routerLink="/admin/libros" routerLinkActive="activo">
+        <span>📚</span> Libros
+      </a>
+
+      <a routerLink="/admin/prestamos" routerLinkActive="activo">
+        <span>📋</span> Préstamos
+      </a>
+
+    </nav>
+
+    <button class="cerrar-sesion" (click)="cerrarSesion()">
+      🚪 Cerrar sesión
+    </button>
+
+  </aside>
+
+  <main class="contenido">
+
+    <header class="encabezado">
+      <div>
+        <h2>Panel administrativo</h2>
+        <p>Gestión general de AZ Biblioteca</p>
+      </div>
+
+      <details class="usuario">
+        <summary>
+          <span>👤</span>
+
+          <div class="usuario-info">
+            <strong>{{ nombreUsuario }}</strong>
+            <small>Administrador</small>
+          </div>
+
+          <span class="flecha">⌄</span>
+        </summary>
+
+        <div class="dropdown-menu">
+
+          <a routerLink="/admin/cuenta">
+            👤 Mi cuenta
+          </a>
+
+          <a routerLink="/admin/cuenta"
+             [queryParams]="{ modo: 'password' }">
+            🔒 Cambiar contraseña
+          </a>
+
+          <button type="button" (click)="cerrarSesion()">
+            🚪 Cerrar sesión
+          </button>
+
+        </div>
+      </details>
+
+    </header>
+
+    <section class="pagina">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>
+
+

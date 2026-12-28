@@ -1,0 +1,281 @@
+<div class="cliente-container">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span>📚</span>
+      <h2>AZ Biblioteca</h2>
+      <small>Mi biblioteca</small>
+    </div>
+
+    <nav class="menu">
+      <a
+        routerLink="/cliente/inicio"
+        routerLinkActive="activo"
+        (click)="mostrarLectores = false; mostrarLibros = false">
+        🏠 Inicio
+      </a>
+
+      <a
+        href="#"
+        (click)="$event.preventDefault(); verLectores()"
+        [class.activo]="mostrarLectores">
+        👥 Lista de lectores
+      </a>
+
+      <a
+        href="#"
+        (click)="$event.preventDefault(); verLibros()"
+        [class.activo]="mostrarLibros">
+        📚 Catálogo de libros
+      </a>
+
+      <a
+        routerLink="/cliente/historial"
+        routerLinkActive="activo"
+        (click)="mostrarLectores = false; mostrarLibros = false">
+        📋 Historial de préstamos
+      </a>
+    </nav>
+
+    <button class="cerrar-sesion" (click)="cerrarSesion()">
+      🚪 Cerrar sesión
+    </button>
+  </aside>
+
+  <main class="contenido">
+
+    <header class="encabezado">
+      <div>
+        <h2>Mi espacio de lectura</h2>
+        <p>Bienvenido a AZ Biblioteca</p>
+      </div>
+
+      <details class="usuario">
+        <summary>
+          <span>👤</span>
+
+          <div class="usuario-info">
+            <strong>{{ nombreUsuario }}</strong>
+            <small>Cliente</small>
+          </div>
+
+          <span>⌄</span>
+        </summary>
+
+        <div class="dropdown-menu">
+          <a
+            routerLink="/cliente/cuenta"
+            (click)="mostrarLectores = false; mostrarLibros = false">
+            👤 Mi cuenta
+          </a>
+
+          <a
+            routerLink="/cliente/cuenta"
+            [queryParams]="{ modo: 'password' }"
+            (click)="mostrarLectores = false; mostrarLibros = false">
+            🔒 Cambiar contraseña
+          </a>
+
+          <button type="button" (click)="cerrarSesion()">
+            🚪 Cerrar sesión
+          </button>
+        </div>
+      </details>
+    </header>
+
+    <section class="pagina">
+
+      <!-- LISTA DE LECTORES -->
+      @if (mostrarLectores) {
+
+        <div class="lectores-container">
+
+          <div class="lectores-encabezado">
+            <h1>Lectores de AZ Biblioteca</h1>
+            <p>Consulta de usuarios activos registrados en nuestra biblioteca.</p>
+            <p>¡Anímate a compartir reseñas y opiniones sobre tus libros favoritos!</p>
+          </div>
+
+          @if (cargandoLectores) {
+            <p>Cargando lectores...</p>
+          } @else if (mensajeError) {
+            <p>{{ mensajeError }}</p>
+          } @else {
+            <div class="tabla-contenedor">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N.º</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Correo electrónico</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (lector of lectores; track lector.id_usuario) {
+                    <tr>
+                      <td>{{ lector.id_usuario }}</td>
+                      <td>{{ lector.nombres }}</td>
+                      <td>{{ lector.apellidos }}</td>
+                      <td>{{ lector.correo }}</td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="4">
+                        No hay lectores activos registrados.
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+        </div>
+
+      <!-- CATÁLOGO DE LIBROS -->
+      } @else if (mostrarLibros) {
+
+        <div class="lectores-container">
+
+          <div class="lectores-encabezado">
+            <h1>Catálogo de libros</h1>
+            <p>Explora los libros registrados en AZ Biblioteca.</p>
+            <p>Descubre nuevas lecturas y consulta los ejemplares disponibles.</p>
+          </div>
+
+          @if (mensajeExitoPrestamo) {
+            <div class="mensaje-exito">
+              {{ mensajeExitoPrestamo }}
+            </div>
+          }
+
+          @if (mensajeErrorPrestamo) {
+            <div class="mensaje-error">
+              {{ mensajeErrorPrestamo }}
+            </div>
+          }
+
+          @if (cargandoLibros) {
+            <p class="mensaje-carga">Cargando catálogo de libros...</p>
+          } @else if (mensajeErrorLibros) {
+            <div class="mensaje-error">
+              {{ mensajeErrorLibros }}
+            </div>
+          } @else {
+
+            <div class="libros-grid">
+              @for (libro of libros; track libro.id_libro) {
+                @let solicitud = solicitudPorLibro(libro.id_libro);
+
+                <article class="libro-card">
+                  <div class="libro-lomo"></div>
+
+                  <div class="libro-portada">
+                    <span class="libro-icono">📘</span>
+
+                    <span class="libro-categoria">
+                      {{ libro.categoria || 'Lectura' }}
+                    </span>
+
+                    <h2>{{ libro.titulo }}</h2>
+                    <p class="libro-autor">Por {{ libro.autor }}</p>
+
+                    @if (libro.editorial) {
+                      <p class="libro-editorial">{{ libro.editorial }}</p>
+                    }
+
+                    <div class="libro-disponibilidad">
+                      @if (libro.estado && libro.cantidad_disponible > 0) {
+                        <span class="disponible">
+                          Disponible · {{ libro.cantidad_disponible }}
+                          {{ libro.cantidad_disponible === 1
+                            ? 'ejemplar'
+                            : 'ejemplares' }}
+                        </span>
+                      } @else {
+                        <span class="agotado">No disponible</span>
+                      }
+                    </div>
+
+                    <div class="libro-accion">
+                      @if (solicitud?.estado === 'Pendiente') {
+                        <span class="estado-solicitud pendiente">
+                          Solicitud pendiente
+                        </span>
+                      } @else if (solicitud?.estado === 'Rechazado') {
+                        <span class="estado-solicitud rechazado">
+                          Solicitud rechazada
+                        </span>
+
+                        @if (libro.estado && libro.cantidad_disponible > 0) {
+                          <button
+                            type="button"
+                            class="btn-libro"
+                            [disabled]="procesandoLibroId === libro.id_libro"
+                            (click)="solicitarPrestamo(libro)">
+                            Solicitar nuevamente
+                          </button>
+                        }
+                      } @else if (solicitud?.estado === 'Separado') {
+                        <span class="estado-solicitud aprobado">
+                          Aprobado · separado
+                        </span>
+
+                        <button
+                          type="button"
+                          class="btn-libro"
+                          [disabled]="procesandoLibroId === libro.id_libro"
+                          (click)="cambiarEstadoPrestamo(solicitud, 'En uso')">
+                          Marcar como en uso
+                        </button>
+                      } @else if (solicitud?.estado === 'En uso') {
+                        <span class="estado-solicitud aprobado">
+                          En uso
+                        </span>
+
+                        <button
+                          type="button"
+                          class="btn-libro"
+                          [disabled]="procesandoLibroId === libro.id_libro"
+                          (click)="cambiarEstadoPrestamo(solicitud, 'Devuelto')">
+                          Devolver libro
+                        </button>
+                      } @else if (libro.estado && libro.cantidad_disponible > 0) {
+                        <button
+                          type="button"
+                          class="btn-libro"
+                          [disabled]="procesandoLibroId === libro.id_libro"
+                          (click)="solicitarPrestamo(libro)">
+                          Solicitar préstamo
+                        </button>
+                      } @else {
+                        <span class="estado-solicitud rechazado">
+                          No disponible
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </article>
+              } @empty {
+                <p class="sin-libros">
+                  No hay libros registrados en el catálogo.
+                </p>
+              }
+            </div>
+
+          }
+
+        </div>
+
+      <!-- INICIO, HISTORIAL Y OTRAS RUTAS -->
+      } @else {
+        <router-outlet></router-outlet>
+      }
+
+    </section>
+
+  </main>
+
+</div>

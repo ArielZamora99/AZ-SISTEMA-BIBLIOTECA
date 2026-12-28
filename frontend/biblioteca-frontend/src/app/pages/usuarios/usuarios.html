@@ -1,0 +1,214 @@
+
+<div class="usuarios-container">
+
+  <header class="encabezado">
+    <h1>Gestión de Usuarios</h1>
+    <p>Administración de usuarios registrados en AZ Biblioteca</p>
+  </header>
+
+  <section class="tabla-contenedor">
+
+    <div class="titulo-tabla">
+      <div>
+        <h2>Usuarios registrados</h2>
+        <p>Administra las cuentas de los clientes de la biblioteca.</p>
+      </div>
+
+      <button
+        class="btn-agregar"
+        type="button"
+        (click)="abrirFormulario()"
+        [disabled]="mostrarFormulario">
+        + Agregar usuario
+      </button>
+    </div>
+
+    @if (mensajeExito) {
+      <div class="mensaje-exito">
+        {{ mensajeExito }}
+      </div>
+    }
+
+    @if (mensajeError) {
+      <div class="mensaje-error">
+        {{ mensajeError }}
+      </div>
+    }
+
+    @if (mostrarFormulario) {
+
+      <div class="formulario-nuevo">
+
+        <h3>Registrar nuevo usuario</h3>
+
+        <form (ngSubmit)="registrarUsuario()">
+
+          <div class="form-grid">
+
+            <div class="campo">
+              <label>Nombres *</label>
+              <input
+                type="text"
+                name="nombres"
+                [(ngModel)]="nuevoUsuario.nombres"
+                placeholder="Ingrese los nombres"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Apellidos *</label>
+              <input
+                type="text"
+                name="apellidos"
+                [(ngModel)]="nuevoUsuario.apellidos"
+                placeholder="Ingrese los apellidos"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Cédula *</label>
+              <input
+                type="text"
+                name="cedula"
+                [(ngModel)]="nuevoUsuario.cedula"
+                placeholder="Ingrese la cédula"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Correo electrónico *</label>
+              <input
+                type="email"
+                name="correo"
+                [(ngModel)]="nuevoUsuario.correo"
+                placeholder="Ingrese el correo"
+                required>
+            </div>
+
+            <div class="campo">
+              <label>Teléfono</label>
+              <input
+                type="text"
+                name="telefono"
+                [(ngModel)]="nuevoUsuario.telefono"
+                placeholder="Ingrese el teléfono">
+            </div>
+
+            <div class="campo">
+              <label>Contraseña *</label>
+              <input
+                type="password"
+                name="password"
+                [(ngModel)]="nuevoUsuario.password"
+                placeholder="Ingrese una contraseña"
+                required>
+            </div>
+
+          </div>
+
+          <div class="acciones-formulario">
+
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando">
+
+              {{ guardando ? 'Guardando...' : 'Guardar usuario' }}
+
+            </button>
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cancelarFormulario()"
+              [disabled]="guardando">
+
+              Cancelar
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    }
+
+    @if (cargando) {
+
+      <p>Cargando usuarios...</p>
+
+    } @else {
+
+      <div class="tabla-responsive">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombres</th>
+              <th>Apellidos</th>
+              <th>Cédula</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (usuario of usuarios; track usuario.id_usuario) {
+
+              <tr>
+
+                <td>{{ usuario.id_usuario }}</td>
+                <td>{{ usuario.nombres }}</td>
+                <td>{{ usuario.apellidos }}</td>
+                <td>{{ usuario.cedula }}</td>
+                <td>{{ usuario.correo }}</td>
+                <td>{{ usuario.telefono || 'No registrado' }}</td>
+
+                <td>
+                  @if (usuario.estado) {
+                    <span class="estado activo">Activo</span>
+                  } @else {
+                    <span class="estado desactivado">Desactivado</span>
+                  }
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="btn-estado"
+                    [class.btn-desactivar]="usuario.estado"
+                    [class.btn-activar]="!usuario.estado"
+                    (click)="cambiarEstado(usuario)">
+
+                    {{ usuario.estado ? 'Desactivar' : 'Activar' }}
+
+                  </button>
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="8">No hay usuarios registrados.</td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

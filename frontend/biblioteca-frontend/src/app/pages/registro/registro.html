@@ -1,0 +1,142 @@
+<div class="registro-fondo">
+  <section class="registro-card">
+
+    <div class="registro-logo">
+      <div class="logo-registro">📚</div>
+      <h1>CREAR UNA CUENTA</h1>
+      <p>Únete a AZ Biblioteca y disfruta de nuestros servicios</p>
+    </div>
+
+    <form
+      class="registro-formulario"
+      (ngSubmit)="registrar()"
+      #formRegistro="ngForm"
+      autocomplete="off">
+
+      <div class="campo-registro">
+        <label for="nombres-registro">👤 Nombres</label>
+        <input
+          id="nombres-registro"
+          type="text"
+          name="nombres"
+          [(ngModel)]="usuario.nombres"
+          placeholder="Ingrese sus nombres"
+          autocomplete="off"
+          required>
+      </div>
+
+      <div class="campo-registro">
+        <label for="apellidos-registro">👤 Apellidos</label>
+        <input
+          id="apellidos-registro"
+          type="text"
+          name="apellidos"
+          [(ngModel)]="usuario.apellidos"
+          placeholder="Ingrese sus apellidos"
+          autocomplete="off"
+          required>
+      </div>
+
+      <div class="campo-registro">
+        <label for="cedula-registro">🪪 Cédula</label>
+        <input
+          id="cedula-registro"
+          type="text"
+          name="cedula"
+          [(ngModel)]="usuario.cedula"
+          placeholder="Ingrese su cédula"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          inputmode="numeric"
+          autocomplete="off"
+          required>
+      </div>
+
+      <div class="campo-registro">
+        <label for="correo-registro">📧 Correo electrónico</label>
+        <input
+          id="correo-registro"
+          type="email"
+          name="correo"
+          [(ngModel)]="usuario.correo"
+          placeholder="ejemplo@gmail.com"
+          autocomplete="off"
+          required>
+      </div>
+
+      <div class="campo-registro">
+        <label for="telefono-registro">📱 Teléfono</label>
+        <input
+          id="telefono-registro"
+          type="tel"
+          name="telefono"
+          [(ngModel)]="usuario.telefono"
+          placeholder="Ingrese su teléfono"
+          maxlength="15"
+          autocomplete="off">
+      </div>
+
+      <div class="campo-registro">
+        <label for="password-registro">🔒 Contraseña</label>
+        <input
+          id="password-registro"
+          type="password"
+          name="password"
+          [(ngModel)]="usuario.password"
+          placeholder="Cree una contraseña"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      <div class="campo-registro">
+        <label for="confirmar-password-registro">🔒 Confirmar contraseña</label>
+        <input
+          id="confirmar-password-registro"
+          type="password"
+          name="confirmarPassword"
+          [(ngModel)]="confirmarPassword"
+          placeholder="Repita su contraseña"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      @if (mensajeError) {
+        <div class="alert-registro">
+          ⚠ {{ mensajeError }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="boton-registro"
+        [disabled]="registrando || formRegistro.invalid">
+        {{ registrando ? 'Registrando...' : 'Crear mi cuenta' }}
+      </button>
+
+      <p class="texto-login">
+        ¿Ya tienes una cuenta?
+        <a routerLink="/login">Inicia sesión</a>
+      </p>
+
+    </form>
+  </section>
+</div>
+
+@if (registroExitoso) {
+  <div class="notificacion-fondo">
+    <div class="notificacion-card">
+
+      <div class="icono-exito">✓</div>
+
+      <h2>¡Registro exitoso!</h2>
+
+      <p>Tu usuario ha sido registrado correctamente.</p>
+      <p>Ahora puedes iniciar sesión en AZ Biblioteca.</p>
+
+      <button type="button" (click)="aceptarNotificacion()">
+        Aceptar
+      </button>
+
+    </div>
+  </div>
+}

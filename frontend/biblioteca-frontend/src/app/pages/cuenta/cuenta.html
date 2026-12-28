@@ -1,0 +1,295 @@
+<div class="cuenta-container">
+
+  @if (cargando) {
+    <div class="mensaje-carga">
+      Cargando información de tu cuenta...
+    </div>
+  } @else if (mensajeError) {
+    <div class="mensaje-error">
+      {{ mensajeError }}
+    </div>
+  } @else if (usuario) {
+
+    @if (modoPassword) {
+
+      <!-- CAMBIAR CONTRASEÑA -->
+      <div class="cuenta-encabezado">
+        <div>
+          <span class="subtitulo">SEGURIDAD</span>
+          <h1>Cambiar contraseña</h1>
+          <p>Actualiza tu contraseña para proteger tu cuenta.</p>
+        </div>
+
+        <div class="icono-perfil">🔒</div>
+      </div>
+
+      <section class="cuenta-card password-card">
+
+        <div class="perfil-superior">
+          <div class="avatar">🔐</div>
+          <div>
+            <h2>Actualizar contraseña</h2>
+            <span class="rol">Seguridad de la cuenta</span>
+          </div>
+        </div>
+
+        <div class="separador"></div>
+
+        <form (ngSubmit)="cambiarContrasena()">
+
+          <div class="password-formulario">
+
+            <div class="campo-password">
+              <label>Contraseña actual</label>
+              <input
+                type="password"
+                name="contrasenaActual"
+                [(ngModel)]="contrasenaActual"
+                placeholder="Ingresa tu contraseña actual"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label>Nueva contraseña</label>
+              <input
+                type="password"
+                name="nuevaContrasena"
+                [(ngModel)]="nuevaContrasena"
+                placeholder="Mínimo 8 caracteres"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label>Confirmar nueva contraseña</label>
+              <input
+                type="password"
+                name="confirmarContrasena"
+                [(ngModel)]="confirmarContrasena"
+                placeholder="Repite tu nueva contraseña"
+                required>
+            </div>
+
+          </div>
+
+          @if (errorPassword) {
+            <div class="mensaje-error password-mensaje">
+              {{ errorPassword }}
+            </div>
+          }
+
+          @if (mensajePassword) {
+            <div class="mensaje-exito password-mensaje">
+              {{ mensajePassword }}
+            </div>
+          }
+
+          <div class="acciones-password">
+            <button
+              type="button"
+              class="btn-volver"
+              (click)="modoPassword = false">
+              ← Volver a mi cuenta
+            </button>
+
+            <button type="submit" class="btn-seguridad">
+              🔒 Guardar contraseña
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+    } @else {
+
+      <!-- MI CUENTA -->
+      <div class="cuenta-encabezado">
+        <div>
+          <span class="subtitulo">MI PERFIL</span>
+          <h1>Mi cuenta</h1>
+          <p>Consulta y actualiza tu información personal.</p>
+        </div>
+
+        <div class="icono-perfil">👤</div>
+      </div>
+
+      <section class="cuenta-card">
+
+        <div class="perfil-superior">
+          <div class="avatar">👤</div>
+
+          <div>
+            <h2>{{ usuario.nombres }} {{ usuario.apellidos }}</h2>
+            <span class="rol">
+              {{ usuario.rol || usuario.nombre_rol || 'Usuario' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="separador"></div>
+
+        @if (mensajePerfil) {
+          <div class="mensaje-exito">
+            {{ mensajePerfil }}
+          </div>
+        }
+
+        @if (errorPerfil) {
+          <div class="mensaje-error">
+            {{ errorPerfil }}
+          </div>
+        }
+
+        @if (modoEdicion) {
+
+          <h3>Editar información personal</h3>
+
+          <form
+            class="password-formulario"
+            (ngSubmit)="guardarCambios()"
+            #formPerfil="ngForm">
+
+            <div class="campo-password">
+              <label for="nombres-cuenta">Nombres</label>
+              <input
+                id="nombres-cuenta"
+                type="text"
+                name="nombres"
+                [(ngModel)]="datosEdicion.nombres"
+                autocomplete="off"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label for="apellidos-cuenta">Apellidos</label>
+              <input
+                id="apellidos-cuenta"
+                type="text"
+                name="apellidos"
+                [(ngModel)]="datosEdicion.apellidos"
+                autocomplete="off"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label for="cedula-cuenta">Cédula</label>
+              <input
+                id="cedula-cuenta"
+                type="text"
+                name="cedula"
+                [(ngModel)]="datosEdicion.cedula"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
+                autocomplete="off"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label for="correo-cuenta">Correo electrónico</label>
+              <input
+                id="correo-cuenta"
+                type="email"
+                name="correo"
+                [(ngModel)]="datosEdicion.correo"
+                autocomplete="off"
+                required>
+            </div>
+
+            <div class="campo-password">
+              <label for="telefono-cuenta">Teléfono</label>
+              <input
+                id="telefono-cuenta"
+                type="tel"
+                name="telefono"
+                [(ngModel)]="datosEdicion.telefono"
+                maxlength="15"
+                autocomplete="off">
+            </div>
+
+            <div class="acciones-password">
+              <button
+                type="button"
+                class="btn-volver"
+                (click)="cancelarEdicion()"
+                [disabled]="guardandoPerfil">
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="btn-seguridad"
+                [disabled]="guardandoPerfil || formPerfil.invalid">
+                {{ guardandoPerfil ? 'Guardando...' : 'Guardar cambios' }}
+              </button>
+            </div>
+
+          </form>
+
+        } @else {
+
+          <h3>Información personal</h3>
+
+          <div class="datos-grid">
+
+            <div class="dato">
+              <label>Nombres</label>
+              <p>{{ usuario.nombres || 'No registrado' }}</p>
+            </div>
+
+            <div class="dato">
+              <label>Apellidos</label>
+              <p>{{ usuario.apellidos || 'No registrado' }}</p>
+            </div>
+
+            <div class="dato">
+              <label>Cédula</label>
+              <p>{{ usuario.cedula || 'No registrada' }}</p>
+            </div>
+
+            <div class="dato">
+              <label>Correo electrónico</label>
+              <p>{{ usuario.correo || 'No registrado' }}</p>
+            </div>
+
+            <div class="dato">
+              <label>Teléfono</label>
+              <p>{{ usuario.telefono || 'No registrado' }}</p>
+            </div>
+
+          </div>
+
+          <div class="acciones-password">
+            <button
+              type="button"
+              class="btn-seguridad"
+              (click)="iniciarEdicion()">
+              ✏️ Editar mi información
+            </button>
+          </div>
+
+        }
+
+        <div class="separador"></div>
+
+        <div class="seguridad">
+          <div>
+            <h3>Seguridad de la cuenta</h3>
+            <p>Protege tu acceso a AZ Biblioteca.</p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-seguridad"
+            (click)="modoPassword = true">
+            🔒 Cambiar contraseña
+          </button>
+        </div>
+
+      </section>
+
+    }
+
+  }
+
+</div>

@@ -1,0 +1,517 @@
+* {
+  box-sizing: border-box;
+}
+
+.usuarios-container {
+  padding: 30px;
+}
+
+.encabezado {
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  color: #243b53;
+  font-size: 28px;
+}
+
+.encabezado p {
+  color: #718096;
+}
+
+.tabla-contenedor {
+  padding: 25px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tabla-contenedor h2 {
+  margin-bottom: 20px;
+  color: #243b53;
+}
+
+.titulo-tabla {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.titulo-tabla h2 {
+  margin-bottom: 7px;
+}
+
+.titulo-tabla p {
+  color: #777;
+  font-size: 14px;
+}
+
+hr {
+  height: 1px;
+  margin: 30px 0;
+  border: 0;
+  background: #e2e8f0;
+}
+
+.btn-agregar {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #234b70;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-agregar:hover {
+  background: #173652;
+}
+
+.btn-agregar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tabla de solicitudes */
+
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-solicitudes {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+}
+
+.tabla-solicitudes th,
+.tabla-solicitudes td {
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.tabla-solicitudes th {
+  background: #edf2f7;
+  color: #243b53;
+}
+
+.tabla-solicitudes td {
+  color: #4a5568;
+}
+
+.tabla-solicitudes tbody tr:hover {
+  background: #f7fafc;
+}
+
+.acciones-tabla {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+/* Formulario para agregar libros */
+
+.formulario-nuevo {
+  margin-bottom: 25px;
+  padding: 22px;
+  border: 1px solid #dce4ed;
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+
+.formulario-nuevo h3 {
+  margin: 0 0 20px;
+  color: #243b53;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  color: #243b53;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  padding: 11px;
+  border: 1px solid #ccd5df;
+  border-radius: 7px;
+  outline: none;
+  font-family: Arial, sans-serif;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: #234b70;
+  box-shadow: 0 0 0 3px rgba(35, 75, 112, 0.1);
+}
+
+.campo-descripcion {
+  grid-column: 1 / -1;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-guardar,
+.btn-cancelar {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-guardar {
+  background: #234b70;
+  color: white;
+}
+
+.btn-cancelar {
+  background: #e2e6eb;
+  color: #333;
+}
+
+.btn-guardar:disabled,
+.btn-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de libros */
+
+.libros-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 5px 2px 8px;
+  align-items: stretch;
+}
+
+.libro-admin-card {
+  position: relative;
+  min-width: 0;
+  min-height: 365px;
+  overflow: hidden;
+  border: 1px solid #d5e3f0;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #f3f8fd, #ffffff 75%);
+  box-shadow: 0 7px 20px rgba(23, 54, 82, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.libro-admin-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9cee2;
+  box-shadow: 0 13px 25px rgba(23, 54, 82, 0.13);
+}
+
+.libro-admin-lomo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 11px;
+  background: linear-gradient(#8bb6dc, #315f89);
+}
+
+.libro-admin-contenido {
+  min-height: 365px;
+  padding: 22px 22px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.libro-admin-cabecera {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.libro-admin-icono {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e5eff8;
+  font-size: 30px;
+}
+
+.libro-admin-cabecera .estado {
+  white-space: normal;
+  text-align: center;
+}
+
+.libro-admin-categoria {
+  max-width: 100%;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #e8f0f8;
+  color: #315f89;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.libro-admin-contenido h3 {
+  margin: 14px 0 6px;
+  color: #173652;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.libro-admin-autor {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.libro-admin-datos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-top: 20px;
+}
+
+.libro-admin-datos div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.libro-admin-datos span {
+  color: #7b8794;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.libro-admin-datos strong {
+  color: #34495e;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.libro-admin-acciones {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.btn-habilitar,
+.btn-desactivar {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-desactivar {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+.btn-desactivar:hover {
+  background: #fbd0d0;
+}
+
+.btn-habilitar {
+  background: #e0ebf7;
+  color: #234b70;
+}
+
+.btn-habilitar:hover {
+  background: #cbdced;
+}
+
+.btn-habilitar:disabled,
+.btn-desactivar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.libro-admin-desactivado {
+  border-color: #e4e7eb;
+  background: linear-gradient(155deg, #f7f8fa, #ffffff 75%);
+}
+
+.libro-admin-desactivado .libro-admin-lomo {
+  background: linear-gradient(#cbd5e1, #8795a5);
+}
+
+.libro-admin-desactivado .libro-admin-icono {
+  background: #edf0f3;
+  filter: grayscale(0.6);
+}
+
+.sin-libros,
+.mensaje-carga {
+  grid-column: 1 / -1;
+  padding: 20px;
+  color: #718096;
+  text-align: center;
+}
+
+/* Estados y mensajes */
+
+.estado {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado.activo {
+  background: #d9f4e3;
+  color: #16733b;
+}
+
+.estado.desactivado {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+.estado.prestado {
+  background: #fff0d6;
+  color: #946200;
+}
+
+.btn-editar {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 6px;
+  background: #e0ebf7;
+  color: #234b70;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-editar:hover:not(:disabled) {
+  background: #cbdced;
+}
+
+.btn-editar:disabled,
+.btn-estado:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mensaje-exito,
+.mensaje-error {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.mensaje-exito {
+  background: #d9f4e3;
+  color: #16733b;
+}
+
+.mensaje-error {
+  background: #fde2e2;
+  color: #b42323;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 700px) {
+  .usuarios-container {
+    padding: 18px;
+  }
+
+  .tabla-contenedor {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-descripcion {
+    grid-column: auto;
+  }
+
+  .titulo-tabla {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .libros-admin-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .libros-admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .libro-admin-card,
+  .libro-admin-contenido {
+    min-height: 0;
+  }
+
+  .libro-admin-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-formulario {
+    flex-direction: column;
+  }
+
+  .acciones-formulario button {
+    width: 100%;
+  }
+}
